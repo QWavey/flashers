@@ -5,7 +5,7 @@ firmware. Runs entirely in the browser (Chrome / Edge) — no toolchain,
 no command line.
 
 **Live:** https://qwavey.github.io/flashers/esp-s3-key/
-**Firmware source:** https://github.com/QWavey/ESP-S3-Key-BadUSB
+**Firmware source:** https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3
 **Hub:** https://qwavey.github.io/flashers/ (also in this repo, one level up)
 
 ## Layout
@@ -24,7 +24,7 @@ hardware.jpg          reference photo of the board
 ## Update flow
 
 Firmware changes land in
-[QWavey/ESP-S3-Key-BadUSB](https://github.com/QWavey/ESP-S3-Key-BadUSB).
+[QWavey/ESP-S3-Key-BadUSB](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3).
 Regenerate the flasher with:
 
 ```bash

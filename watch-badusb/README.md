@@ -3,7 +3,7 @@
 BadUSB firmware for the Waveshare ESP32-S3 Touch-AMOLED 2.06" watch — flashed straight from the browser.
 
 **Live:** https://qwavey.github.io/flashers/watch-badusb/
-**Firmware source:** https://github.com/QWavey/ESP-Watch-BadUSB
+**Firmware source:** https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/watch-s3
 **Hub:** https://qwavey.github.io/flashers/ *(also in this repo, one level up)*
 
 This writes the ESP-Watch-BadUSB firmware onto the watch over USB with WebSerial. It replaces whatever firmware is on the board now — including the stock Xiaozhi demo.

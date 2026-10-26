@@ -1,13 +1,12 @@
 # Rubberless-Ducky WebFlasher
 
 WebUSB / AVR32 DFU flasher for the
-[Rubberless-Ducky](https://github.com/QWavey/Rubberless-Ducky) open
+[Rubberless-Ducky](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky) open
 firmware — targets the Hak5 USB Rubber Ducky Mk II (2022 board).
 
 **Live:** https://qwavey.github.io/flashers/rubberless-ducky/
-**Firmware source:** https://github.com/QWavey/Rubberless-Ducky
+**Firmware source:** https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky
 **Hub:** https://qwavey.github.io/flashers/ *(also in this repo, one level up)*
-**Legacy URL:** `qwavey.github.io/WebFlasher/` still resolves — same content — kept alive until that source repo is archived.
 
 ## Layout
 
@@ -83,4 +82,4 @@ alpha label comes off.
 
 Clean-room reimplementation. No Hak5 code, firmware, or artwork is distributed
 here. See the full note in the
-[main repo README](https://github.com/QWavey/Rubberless-Ducky#legal).
+[main repo README](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky#legal).

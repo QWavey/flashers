@@ -14,7 +14,7 @@
   "danger_note": "Flashing overwrites the app partition. SD-card files are not touched, but the firmware is. Only run this on your own hardware.",
   "backlink_url": "https://qwavey.github.io/flashers/",
   "backlink_text": "All flashers",
-  "repo_url": "https://github.com/QWavey/ESP-S3-Key-BadUSB",
+  "repo_url": "https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3",
   "footer_text": "Runs entirely in your browser over your own USB connection. Nothing is uploaded.",
   "favicon_emoji": "",
   "year": 2026,
