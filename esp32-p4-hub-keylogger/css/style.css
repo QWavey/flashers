@@ -14,17 +14,17 @@
 
 :root {
   /* --- Surface ---------------------------------------------------------- */
-  --black:     #000000;   /* page. True black, the way hardware pages are lit */
-  --surface-1: #0A0A0B;   /* the box */
-  --surface-2: #101013;   /* left slab, drawers */
-  --surface-3: #17171B;   /* wells: meter track, code */
-  --line-1:    #1F1F23;   /* hairline, at rest */
-  --line-2:    #34343B;   /* hairline, hover or focus */
+  --black:     #0A0B0D;   /* page. True black, the way hardware pages are lit */
+  --surface-1: #101216;   /* the box */
+  --surface-2: #15181D;   /* left slab, drawers */
+  --surface-3: #1B1F26;   /* wells: meter track, code */
+  --line-1:    #23262D;   /* hairline, at rest */
+  --line-2:    #363B44;   /* hairline, hover or focus */
 
   /* --- Type colour ------------------------------------------------------ */
-  --white:  #F5F5F7;      /* primary. Not #fff: halation on true black */
-  --gray-1: #A1A1A6;      /* secondary prose          8.1:1 on black */
-  --gray-2: #8A8A8F;      /* meta, labels, dimensions 6.1:1 on black */
+  --white:  #F4F5F7;      /* primary. Not #fff: halation on true black */
+  --gray-1: #AAADB4;      /* secondary prose          8.1:1 on black */
+  --gray-2: #83868D;      /* meta, labels, dimensions 6.1:1 on black */
 
   /* --- State ------------------------------------------------------------ */
   --accent: #FF6A13;      /* live only: progress, current step   7.3:1 */
@@ -157,7 +157,7 @@ code {
   color: var(--gray-1); text-decoration: none; white-space: nowrap; flex: none;
   transition: color var(--d-1) var(--e-out), border-color var(--d-1) var(--e-out), background var(--d-1) var(--e-out);
 }
-.backlink:hover { color: var(--white); border-color: var(--line-2); background: var(--surface-3, #17171B); }
+.backlink:hover { color: var(--white); border-color: var(--line-2); background: var(--surface-3, #1B1F26); }
 .backlink .bl-arrow { font-size: 14px; line-height: 1; transition: transform var(--d-2) var(--e-out); }
 .backlink:hover .bl-arrow { transform: translateX(-3px); }
 /* on a narrow header, drop the version tag to make room rather than hiding the button */
@@ -455,8 +455,8 @@ body[data-state="live"] .device .led { animation: ledBlink 0.5s steps(1, end) in
 
 .view h1 {
   margin: 0 0 var(--s-4);
-  font-size: clamp(30px, 3.4vw, 42px);
-  font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
+  font-size: clamp(27px, 2.9vw, 35px);
+  font-weight: 600; line-height: 1.1; letter-spacing: -0.016em;
 }
 
 .view p {
@@ -1169,3 +1169,18 @@ a, button, label, select, input, .btn, .railbtn, .tabbtn, [role="button"] {
   .brandline { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
   .status   { flex: none; align-self: flex-start; }
 }
+
+/* ==========================================================================
+   unvibe: monospace is for real data only.
+   Specs, hex IDs, byte counts and the log stay monospace; the nav, wordmark,
+   step labels, status, captions and prose move to the sans, so the page reads
+   as a designed instrument rather than an all-monospace terminal mock-up.
+   ========================================================================== */
+.backlink, .brandline, .status, .railbtn, .footstat,
+.fig figcaption, .view .kicker, .view .inline-err, .view .chk {
+  font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.railbtn, .status, .view .kicker, .footstat { letter-spacing: 0.04em; }
+.backlink, .brandline { letter-spacing: 0.01em; }
+.fig figcaption, .view .inline-err, .view .chk { letter-spacing: 0; }
+.drawer-head { font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.04em; }

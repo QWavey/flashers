@@ -70,7 +70,7 @@
       relief = PixelRelief.mount(art, {
         source: devices[start].photo,
         cell: 5,                 // pixels about 5 CSS px across; the module re-grids on resize
-        background: '#101013',   // = --surface-2, the stage colour, so the gaps vanish
+        background: '#15181D',   // = --surface-2, the stage colour, so the gaps vanish
         fit: 'contain',
         depth: 0.05,
         tiltX: 0.36,

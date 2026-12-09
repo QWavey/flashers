@@ -9,17 +9,17 @@
 
 :root {
   /* --- Surface --- */
-  --black:     #000000;
-  --surface-1: #0A0A0B;
-  --surface-2: #101013;
-  --surface-3: #17171B;
-  --line-1:    #1F1F23;
-  --line-2:    #34343B;
+  --black:     #0A0B0D;
+  --surface-1: #101216;
+  --surface-2: #15181D;
+  --surface-3: #1B1F26;
+  --line-1:    #23262D;
+  --line-2:    #363B44;
 
   /* --- Type colour --- */
-  --white:  #F5F5F7;
-  --gray-1: #A1A1A6;
-  --gray-2: #8A8A8F;
+  --white:  #F4F5F7;
+  --gray-1: #AAADB4;
+  --gray-2: #83868D;
 
   /* --- State --- */
   --accent: #FF6A13;
@@ -249,7 +249,7 @@ body[data-step="1"] .device { transform: scale(1.9); }
 .view.is-out { transform: translate3d(-18px, 0, 0); }
 .view .kicker { margin: 0 0 var(--s-3); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-2); }
 .view .kicker.done-k { color: var(--ok); }
-.view h1 { margin: 0 0 var(--s-4); font-size: clamp(30px, 3.4vw, 42px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+.view h1 { margin: 0 0 var(--s-4); font-size: clamp(27px, 2.9vw, 35px); font-weight: 600; line-height: 1.1; letter-spacing: -0.016em; }
 .view p { max-width: 54ch; margin: 0 0 var(--s-3); font-size: 15px; color: var(--gray-1); white-space: pre-line; }
 .view a { color: var(--white); text-underline-offset: 3px; }
 .view .warn { padding: var(--s-3) var(--s-4); border: 1px solid rgba(255, 106, 19, 0.35); border-radius: var(--r-2); background: rgba(255, 106, 19, 0.06); color: #FFC79B; }
@@ -550,3 +550,17 @@ a, button, label, select, input, .btn, .railbtn, .tabbtn, [role="button"] {
   .brandline { min-width: 0; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
   .status   { flex: none; align-self: flex-start; }
 }
+
+/* ==========================================================================
+   unvibe: monospace is for real data only.
+   Specs, hex IDs, byte counts and the log stay monospace; the nav, wordmark,
+   step labels, status, captions and prose move to the sans, so the page reads
+   as a designed instrument rather than an all-monospace terminal mock-up.
+   ========================================================================== */
+.backlink, .brandline, .status, .railbtn, .footstat, .drawer-head,
+.fig figcaption, .view .kicker, .view .inline-err, .batchbar, .batchnote {
+  font-family: var(--font-head);
+}
+.railbtn, .status, .view .kicker, .footstat, .drawer-head { letter-spacing: 0.04em; }
+.backlink, .brandline { letter-spacing: 0.01em; }
+.fig figcaption, .view .inline-err, .batchbar, .batchnote { letter-spacing: 0; }
