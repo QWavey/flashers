@@ -28,7 +28,7 @@
 
   --r-1: 3px; --r-2: 8px; --r-3: 14px;
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
-  --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  --s-5: 24px; --s-6: 32px;
 
   --e-out:   cubic-bezier(0.22, 0.61, 0.36, 1);
   --e-apple: cubic-bezier(0.28, 0.11, 0.32, 1);
@@ -250,7 +250,7 @@ h1, h2, p, ol { margin: 0; }
   .js .stage-hint { color: var(--gray-2); white-space: nowrap; }
 
   .js .stage-info { display: grid; gap: var(--s-4); }
-  .js .stage-desc { max-width: 60ch; font-size: 15px; color: var(--gray-1); min-height: 6.4em; }
+  .js .stage-desc { max-width: 60ch; font-size: 15px; color: var(--gray-1); min-height: 4.8em; }
   .js .stage-actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
   .js .stage-open-name { white-space: nowrap; }
 
