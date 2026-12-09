@@ -200,7 +200,9 @@ h1, h2, p, ol { margin: 0; }
   .js .devices { border-top: 1px solid var(--line-1); }
   .js .device { display: block; padding: 0; border-top: 1px solid var(--line-1); }
   .js .devices > .device:first-child { border-top: 0; }
-  .js .device-figure, .js .device-source { display: none; }
+  .js .device-figure { display: none; }
+  .js .device-source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* keep each board's source reachable for screen readers, like .device-desc */
+  .js .device-source:focus-visible { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }  /* reveal on keyboard focus so the ring lands on something visible */
   .js .device-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* keep it for screen readers */
 
   .js .device-link {
@@ -249,6 +251,7 @@ h1, h2, p, ol { margin: 0; }
     font-size: 13px; color: var(--gray-2);
   }
   .js .stage-hint { color: var(--gray-2); white-space: nowrap; }
+  @media (hover: none) { .js .stage-hint { display: none; } }  /* touch has no hover/tilt, so drop the hint */
 
   .js .stage-info { display: grid; gap: var(--s-4); }
   .js .stage-desc { max-width: 60ch; font-size: 15px; color: var(--gray-1); min-height: 4.8em; }
