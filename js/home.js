@@ -100,6 +100,7 @@
     els.open.setAttribute('aria-label', 'Open the ' + d.name + ' flasher');
     els.openName.textContent = d.name;
     els.source.setAttribute('href', d.source);
+    els.source.setAttribute('aria-label', 'Firmware source for ' + d.name + ' (opens in new tab)');
     if (relief && fly !== false) relief.swap(d.photo);
   }
 

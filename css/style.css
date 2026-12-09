@@ -142,7 +142,6 @@ h1, h2, p, ol { margin: 0; }
   width: calc(100% - 2 * var(--s-4)); height: calc(100% - 2 * var(--s-4));
   object-fit: contain;
 }
-.device-figure.pixel-relief-active > img { opacity: 0; }
 
 .device-link { display: grid; gap: var(--s-1); text-decoration: none; }
 .device-name { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.008em; }
@@ -212,6 +211,7 @@ h1, h2, p, ol { margin: 0; }
     transition: background var(--d-1) var(--e-out), border-color var(--d-1) var(--e-out);
   }
   .js .device-name { font-size: 17px; font-weight: 600; }
+  .js .device-link:focus-visible { outline-offset: -2px; }  /* keep the ring inside the clipped list */
   .js .device-link:hover .device-name { text-decoration: none; }
   .js .device.is-current .device-link { background: var(--surface-2); border-left-color: var(--white); }
   .js .device.is-current .device-name { color: var(--white); }
@@ -250,7 +250,7 @@ h1, h2, p, ol { margin: 0; }
   .js .stage-hint { color: var(--gray-2); white-space: nowrap; }
 
   .js .stage-info { display: grid; gap: var(--s-4); }
-  .js .stage-desc { max-width: 60ch; font-size: 15px; color: var(--gray-1); min-height: 3.2em; }
+  .js .stage-desc { max-width: 60ch; font-size: 15px; color: var(--gray-1); min-height: 6.4em; }
   .js .stage-actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
   .js .stage-open-name { white-space: nowrap; }
 
