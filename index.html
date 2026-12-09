@@ -12,6 +12,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/style.css?v=4">
+<script>
+  /* Set the js flag before first paint so the bench layout (which this flag
+     gates in the stylesheet) renders straight away instead of flashing the
+     stacked list first. With JavaScript off this never runs, so the page
+     stays the stacked list, which is the correct no-JS fallback. home.js
+     keeps the flag in step with the viewport afterwards. */
+  if (matchMedia('(min-width: 900px) and (min-height: 600px)').matches) document.documentElement.className = 'js';
+</script>
 </head>
 <body>
 
