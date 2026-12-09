@@ -200,7 +200,8 @@ h1, h2, p, ol { margin: 0; }
   .js .devices { border-top: 1px solid var(--line-1); }
   .js .device { display: block; padding: 0; border-top: 1px solid var(--line-1); }
   .js .devices > .device:first-child { border-top: 0; }
-  .js .device-figure, .js .device-desc, .js .device-source { display: none; }
+  .js .device-figure, .js .device-source { display: none; }
+  .js .device-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* keep it for screen readers */
 
   .js .device-link {
     position: relative;

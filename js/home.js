@@ -53,7 +53,9 @@
   // with that board already on the stage. In the stacked layout the browser also
   // scrolls to the matching <li id> on its own. Returns -1 when the hash names no board.
   function indexFromHash() {
-    var slug = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    var slug;
+    try { slug = decodeURIComponent((location.hash || '').replace(/^#/, '')); }
+    catch (e) { return -1; }   // a malformed hash like #50% must not throw and abort sync()
     for (var i = 0; i < devices.length; i++) if (devices[i].id && devices[i].id === slug) return i;
     return -1;
   }
@@ -106,12 +108,16 @@
 
   // Pointing at or focusing a row selects it. Pointer uses mouse/pen only, so a
   // touch that is really a tap-to-open does not also swap the stage first.
+  var hoverTimer = null;
   devices.forEach(function (d, i) {
     d.el.addEventListener('pointerenter', function (e) {
       if (!bench.matches) return;
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-      select(i, true);
+      // Dwell briefly so sweeping the pointer down the list doesn't fire a storm of fly-ins.
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function () { select(i, true); }, 90);
     });
+    d.el.addEventListener('pointerleave', function () { clearTimeout(hoverTimer); });
     d.el.querySelector('.device-link').addEventListener('focus', function () {
       if (bench.matches) select(i, true);
     });
