@@ -61,4 +61,5 @@ Those old URLs still work. The plan is to keep one deploy per device family in t
 2. Copy the generated folder in as a sibling of the existing ones, for example `flashers/my-new-device/`.
 3. Add a board photo to `tools/device-photos/`, note it in `tools/device-photos/SOURCES.md`, wire it into `tools/make_device_photos.py`, and run that script to write `assets/devices/my-new-device.webp`.
 4. Add a `<li class="device">` to `index.html` (copy an existing one): point `data-photo` and the `<img>` at the new webp, set the name, spec line, description, and the `./my-new-device/` and firmware-source links.
-5. Commit and push. Pages redeploys from `main`.
+5. Run `python tools/check_hub.py` to confirm the wiring (ids match folders, photos exist, the board is in the sitemap).
+6. Commit and push. Pages redeploys from `main`.
