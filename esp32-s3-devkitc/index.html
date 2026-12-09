@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/style.css?v=12">
+<link rel="stylesheet" href="./css/style.css?v=13">
 
 <style>
   /* Flash-custom-branch dropdown (added by /bug-hunt round). */
@@ -45,6 +45,8 @@
   .view .branch-sel:disabled { cursor: not-allowed; opacity: 0.55; color: var(--gray-1); }
 </style>
 <script defer src="../js/traced-draw.js?v=2"></script>
+<script defer src="../js/pixel-relief.js?v=2"></script>
+<script defer src="../js/board-relief.js?v=1"></script>
 </head>
 <body class="">
 
@@ -69,7 +71,7 @@
   <div class="box-body">
 
     <aside class="slab">
-      <figure class="fig">
+      <figure class="fig" data-relief="../assets/devices/esp32-s3-devkitc.webp">
         <img src="./assets/figure.svg" alt="ESP32-S3-DevKitC-1 dev board (auto-traced from a photo)" class="device traced">
         <figcaption>Fig. 1 — ESP32-S3-DevKitC-1 board (auto-traced)</figcaption>
       </figure>

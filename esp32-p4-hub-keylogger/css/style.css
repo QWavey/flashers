@@ -1184,3 +1184,13 @@ a, button, label, select, input, .btn, .railbtn, .tabbtn, [role="button"] {
 .backlink, .brandline { letter-spacing: 0.01em; }
 .fig figcaption, .view .inline-err, .view .chk { letter-spacing: 0; }
 .drawer-head { font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; letter-spacing: 0.04em; }
+
+/* Board figure as a pixel relief (real device), traced drawing as the no-WebGL
+   fallback. Sized to the slab figure area so the no-scroll layout holds. */
+.fig-relief { position: relative; width: 100%; flex: 1 1 auto; min-height: 0; max-height: 300px; }
+.fig-relief .device { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; }
+.fig-relief.pixel-relief-active .device { opacity: 0; }
+
+@media (max-width: 640px) {
+  .fig-relief { flex: none; height: 190px; max-height: none; }
+}

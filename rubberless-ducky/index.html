@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/style.css?v=12">
+<link rel="stylesheet" href="./css/style.css?v=13">
 
 <style>
   /* Flash-custom-branch dropdown (added by /bug-hunt round). */
@@ -45,6 +45,8 @@
   .view .branch-sel:disabled { cursor: not-allowed; opacity: 0.55; color: var(--gray-1); }
 </style>
 <script defer src="../js/traced-draw.js?v=2"></script>
+<script defer src="../js/pixel-relief.js?v=2"></script>
+<script defer src="../js/board-relief.js?v=1"></script>
 </head>
 <body>
 
@@ -76,9 +78,9 @@
 
     <!-- ─────────── left slab ─────────── -->
     <aside class="slab">
-      <figure class="fig">
-        <img src="./assets/figure.svg" alt="USB Rubber Ducky (AT32UC3B) — auto-traced from a photo" class="device traced">
-        <figcaption>Fig. 1 &mdash; NEW DUC v2.0, component side</figcaption>
+      <figure class="fig" data-relief="../assets/devices/rubberless-ducky.webp">
+        <img src="./assets/figure.svg" alt="Hak5 USB Rubber Ducky Mk II, board and case" class="device traced">
+        <figcaption>Fig. 1 &mdash; Hak5 USB Rubber Ducky Mk II, board and case</figcaption>
       </figure>
 
       <dl class="spec">
