@@ -25,17 +25,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/style.css?v=13">
-<link rel="preload" as="image" href="./assets/devices/rubberless-ducky.webp"><!-- the default stage board; home.js starts on the URL-hash board when present -->
+<link rel="stylesheet" href="./css/style.css?v=14">
+<link rel="preload" as="image" href="./assets/devices/rubberless-ducky.webp">
 <link rel="preload" as="script" href="./js/pixel-relief.js?v=2">
-<script>
-  /* Set the js flag before first paint so the bench layout (which this flag
-     gates in the stylesheet) renders straight away instead of flashing the
-     stacked list first. With JavaScript off this never runs, so the page
-     stays the stacked list, which is the correct no-JS fallback. home.js
-     keeps the flag in step with the viewport afterwards. */
-  if (matchMedia('(min-width: 900px) and (min-height: 600px)').matches) document.documentElement.className = 'js';
-</script>
 </head>
 <body>
 
@@ -49,88 +41,60 @@
 
     <main class="box-body">
 
-      <div class="index">
-        <div class="intro">
-          <h1>Pick a board.</h1>
-          <p>Each flasher writes open firmware onto one board over USB, straight
-            from this browser tab. Pick yours, plug it in, and the page walks you
-            through the rest.</p>
-        </div>
-
-        <ol class="devices" role="list">
-          <li class="device" id="rubberless-ducky" data-photo="./assets/devices/rubberless-ducky.webp" data-fig="Hak5 USB Rubber Ducky Mk II, board and case">
-            <div class="device-figure"><img src="./assets/devices/rubberless-ducky.webp" alt="USB Rubber Ducky Mk II, the bare board next to the closed case" width="740" height="900" loading="lazy" decoding="async"></div>
-            <a class="device-link" href="./rubberless-ducky/">
-              <h2 class="device-name">Rubberless-Ducky</h2>
-              <p class="device-spec">AT32UC3B1 <span class="sep" aria-hidden="true">&middot;</span> 256&nbsp;KB <span class="sep" aria-hidden="true">&middot;</span> WebUSB DFU</p>
-              <p class="device-desc">Open firmware for the Hak5 USB Rubber Ducky Mk II, for bringing
-                back a board whose stock firmware is gone. The stock image can&rsquo;t be put back
-                from here.</p>
-            </a>
-            <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky" target="_blank" rel="noopener" aria-label="Firmware source for Rubberless-Ducky (opens in new tab)">Firmware source <span aria-hidden="true">&#8599;</span></a>
-          </li>
-
-          <li class="device" id="esp-s3-key" data-photo="./assets/devices/esp-s3-key.webp" data-fig="ESP32-S3 Key in its clear case">
-            <div class="device-figure"><img src="./assets/devices/esp-s3-key.webp" alt="ESP32-S3 Key, a USB-A stick in a clear case" width="900" height="645" loading="lazy" decoding="async"></div>
-            <a class="device-link" href="./esp-s3-key/">
-              <h2 class="device-name">ESP32-S3 Key</h2>
-              <p class="device-spec">ESP32-S3 <span class="sep" aria-hidden="true">&middot;</span> 8&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
-              <p class="device-desc">BadUSB firmware for the ESP32-S3 USB key, written as a full image
-                set over the chip&rsquo;s own USB. Payloads on the SD card stay where they are.</p>
-            </a>
-            <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3" target="_blank" rel="noopener" aria-label="Firmware source for ESP32-S3 Key (opens in new tab)">Firmware source <span aria-hidden="true">&#8599;</span></a>
-          </li>
-
-          <li class="device" id="watch-badusb" data-photo="./assets/devices/watch-badusb.webp" data-fig="Waveshare ESP32-S3-Touch-AMOLED-2.06">
-            <div class="device-figure"><img src="./assets/devices/watch-badusb.webp" alt="Waveshare ESP32-S3 AMOLED watch board with its strap" width="482" height="543" loading="lazy" decoding="async"></div>
-            <a class="device-link" href="./watch-badusb/">
-              <h2 class="device-name">ESP-Watch-BadUSB</h2>
-              <p class="device-spec">ESP32-S3 <span class="sep" aria-hidden="true">&middot;</span> 32&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
-              <p class="device-desc">The ESP32-S3 BadUSB firmware ported to Waveshare&rsquo;s 2.06-inch
-                AMOLED watch. The screen shows the access point login, LED and script state,
-                and a STOP button.</p>
-            </a>
-            <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/watch-s3" target="_blank" rel="noopener" aria-label="Firmware source for ESP-Watch-BadUSB (opens in new tab)">Firmware source <span aria-hidden="true">&#8599;</span></a>
-          </li>
-
-          <li class="device" id="esp32-s3-devkitc" data-photo="./assets/devices/esp32-s3-devkitc.webp" data-fig="Espressif ESP32-S3-DevKitC-1">
-            <div class="device-figure"><img src="./assets/devices/esp32-s3-devkitc.webp" alt="Espressif ESP32-S3-DevKitC-1 development board" width="900" height="392" loading="lazy" decoding="async"></div>
-            <a class="device-link" href="./esp32-s3-devkitc/">
-              <h2 class="device-name">ESP32-S3-DevKitC-BadUSB</h2>
-              <p class="device-spec">ESP32-S3 <span class="sep" aria-hidden="true">&middot;</span> 8&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
-              <p class="device-desc">The BadUSB firmware for a plain ESP32-S3-DevKitC-1. It has no
-                screen, so you drive it from the web dashboard over Wi-Fi.</p>
-            </a>
-            <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/devkitc-s3" target="_blank" rel="noopener" aria-label="Firmware source for ESP32-S3-DevKitC-BadUSB (opens in new tab)">Firmware source <span aria-hidden="true">&#8599;</span></a>
-          </li>
-
-          <li class="device" id="esp32-p4-hub-keylogger" data-photo="./assets/devices/esp32-p4-hub-keylogger.webp" data-fig="Spotpear ESP32-P4-MINI-B-M-EXT">
-            <div class="device-figure"><img src="./assets/devices/esp32-p4-hub-keylogger.webp" alt="Spotpear ESP32-P4 Mini board stack with four USB-C ports" width="837" height="675" loading="lazy" decoding="async"></div>
-            <a class="device-link" href="./esp32-p4-hub-keylogger/">
-              <h2 class="device-name">ESP32-P4 Hub Keylogger</h2>
-              <p class="device-spec">ESP32-P4 + C6 <span class="sep" aria-hidden="true">&middot;</span> 32&nbsp;+&nbsp;4&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
-              <p class="device-desc">Both chips of the Spotpear ESP32-P4 Mini from one page: the P4
-                (USB keyboard and storage) first, then the C6 (Wi-Fi and web UI), with the U4
-                switch flipped in between.</p>
-            </a>
-            <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/esp32-p4-hub-keylogger" target="_blank" rel="noopener" aria-label="Firmware source for ESP32-P4 Hub Keylogger (opens in new tab)">Firmware source <span aria-hidden="true">&#8599;</span></a>
-          </li>
-        </ol>
+      <div class="intro">
+        <h1>Pick a board.</h1>
+        <p>Each tile is one board, drawn from its own photo. Point at it to tilt it,
+          click it to ripple it, then open its flasher.</p>
       </div>
 
-      <section class="stage" aria-label="Selected board">
-        <div class="stage-art">
-          <img class="stage-photo" src="./assets/devices/rubberless-ducky.webp" alt="" decoding="async">
-        </div>
-        <p class="stage-fig"><span class="stage-fig-text">Fig. 1 &middot; Hak5 USB Rubber Ducky Mk II, board and case</span><span class="stage-hint" aria-hidden="true">Hover to tilt, click to ripple</span></p>
-        <div class="stage-info">
-          <p class="stage-desc"></p>
-          <div class="stage-actions">
-            <a class="btn solid stage-open" href="./rubberless-ducky/">Open the <span class="stage-open-name">Rubberless-Ducky</span> flasher</a>
-            <a class="stage-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky" target="_blank" rel="noopener">Firmware source <span aria-hidden="true">&#8599;</span></a>
+      <ul class="grid" role="list">
+
+        <li class="card" id="rubberless-ducky">
+          <div class="card-art" data-relief="./assets/devices/rubberless-ducky.webp">
+            <img class="card-photo" src="./assets/devices/rubberless-ducky.webp" alt="" width="740" height="900" decoding="async">
           </div>
-        </div>
-      </section>
+          <a class="card-link" href="./rubberless-ducky/">Rubberless-Ducky</a>
+          <p class="card-spec">AT32UC3B1 <span class="sep" aria-hidden="true">&middot;</span> 256&nbsp;KB <span class="sep" aria-hidden="true">&middot;</span> WebUSB DFU</p>
+          <p class="card-desc">Open firmware for the Hak5 USB Rubber Ducky Mk II, for bringing back a board whose stock firmware is gone.</p>
+        </li>
+
+        <li class="card" id="esp-s3-key">
+          <div class="card-art" data-relief="./assets/devices/esp-s3-key.webp">
+            <img class="card-photo" src="./assets/devices/esp-s3-key.webp" alt="" width="900" height="645" decoding="async">
+          </div>
+          <a class="card-link" href="./esp-s3-key/">ESP32-S3 Key</a>
+          <p class="card-spec">ESP32-S3 <span class="sep" aria-hidden="true">&middot;</span> 8&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
+          <p class="card-desc">BadUSB firmware for the ESP32-S3 USB key, written as a full image set over the chip&rsquo;s own USB.</p>
+        </li>
+
+        <li class="card" id="watch-badusb">
+          <div class="card-art" data-relief="./assets/devices/watch-badusb.webp">
+            <img class="card-photo" src="./assets/devices/watch-badusb.webp" alt="" width="482" height="543" decoding="async">
+          </div>
+          <a class="card-link" href="./watch-badusb/">ESP-Watch-BadUSB</a>
+          <p class="card-spec">ESP32-S3 <span class="sep" aria-hidden="true">&middot;</span> 32&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
+          <p class="card-desc">The ESP32-S3 BadUSB firmware ported to Waveshare&rsquo;s 2.06-inch AMOLED watch, with status on the screen.</p>
+        </li>
+
+        <li class="card" id="esp32-s3-devkitc">
+          <div class="card-art" data-relief="./assets/devices/esp32-s3-devkitc.webp">
+            <img class="card-photo" src="./assets/devices/esp32-s3-devkitc.webp" alt="" width="900" height="392" decoding="async">
+          </div>
+          <a class="card-link" href="./esp32-s3-devkitc/">ESP32-S3-DevKitC-BadUSB</a>
+          <p class="card-spec">ESP32-S3 <span class="sep" aria-hidden="true">&middot;</span> 8&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
+          <p class="card-desc">The BadUSB firmware for a plain ESP32-S3-DevKitC-1. No screen, so you drive it from the web dashboard over Wi-Fi.</p>
+        </li>
+
+        <li class="card" id="esp32-p4-hub-keylogger">
+          <div class="card-art" data-relief="./assets/devices/esp32-p4-hub-keylogger.webp">
+            <img class="card-photo" src="./assets/devices/esp32-p4-hub-keylogger.webp" alt="" width="837" height="675" decoding="async">
+          </div>
+          <a class="card-link" href="./esp32-p4-hub-keylogger/">ESP32-P4 Hub Keylogger</a>
+          <p class="card-spec">ESP32-P4 + C6 <span class="sep" aria-hidden="true">&middot;</span> 32&nbsp;+&nbsp;4&nbsp;MB <span class="sep" aria-hidden="true">&middot;</span> WebSerial</p>
+          <p class="card-desc">Both chips of the Spotpear ESP32-P4 Mini from one page: the P4, then the C6, with the U4 switch flipped in between.</p>
+        </li>
+
+      </ul>
 
     </main>
 
@@ -145,6 +109,6 @@
 </div>
 
 <script src="./js/pixel-relief.js?v=2"></script>
-<script src="./js/home.js?v=8"></script>
+<script src="./js/home.js?v=9"></script>
 </body>
 </html>

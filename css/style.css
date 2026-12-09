@@ -2,14 +2,15 @@
    Flashers: home page.
    Same instrument panel as the board pages (see rubberless-ducky/DESIGN.md):
    one box on a black field, white type, Archivo for words and Plex Mono for
-   values, orange only for focus. The page adds one thing of its own, the
-   stage: the board you point at, drawn as a pixel relief.
+   values, orange only for focus.
 
-   Two layouts from one list:
-   - bench (wide, tall enough, JS on): list on the left, stage on the right.
-     Point at a board to put it on the stage; click to open it.
-   - stacked (phones, short windows, no JS): every board with its own picture
-     and full text, one under the other; the page scrolls.
+   The page is a gallery of board tiles. Each tile is a board drawn from its own
+   photo as the signature pixel relief; the board name below it links to that
+   board's flasher.
+   - wide, tall enough: three tiles over two inside the box, no page scroll.
+   - phones, short windows: the tiles stack one per row and the page scrolls.
+   - no JS or no WebGL: every tile just shows its photo. The layout is CSS only,
+     so it does not depend on the script.
    ========================================================================== */
 
 :root {
@@ -98,59 +99,68 @@ h1, h2, p, ol { margin: 0; }
 .brandline .sep, .brandline .ver { color: var(--gray-2); font-weight: 500; }
 .brandline .ver { letter-spacing: 0; }
 
-.toplink, .device-source, .stage-source {
+.toplink {
   font-size: 13px; font-weight: 500;
   color: var(--gray-1);
   text-decoration: none;
-  transition: color var(--d-1) var(--e-out);
-}
-.toplink {
   padding: 6px 12px;
   border: 1px solid var(--line-2);
   border-radius: var(--r-2);
   transition: color var(--d-1) var(--e-out), border-color var(--d-1) var(--e-out);
 }
 .toplink:hover { color: var(--white); border-color: var(--gray-2); }
-.device-source:hover, .stage-source:hover { color: var(--white); }
 
 .needs { font-size: 13px; color: var(--gray-2); }
 
 .intro { padding: var(--s-6) var(--s-5) var(--s-5); }
 .intro h1 {
-  font-size: clamp(28px, 3.1vw, 38px); font-weight: 600;
+  font-size: clamp(26px, 3vw, 34px); font-weight: 600;
   line-height: 1.12; letter-spacing: -0.018em;
 }
-.intro p { margin-top: var(--s-3); max-width: 46ch; font-size: 15px; color: var(--gray-1); }
+.intro p { margin-top: var(--s-3); max-width: 56ch; font-size: 15px; color: var(--gray-1); }
 
-.devices { list-style: none; padding: 0; }
-.device {
-  display: grid; gap: var(--s-3);
-  padding: var(--s-5);
-  border-top: 1px solid var(--line-1);
+/* The gallery. One tile per row on a phone; the media queries below make it
+   three over two on a wide screen. */
+.grid {
+  list-style: none; margin: 0;
+  padding: 0 var(--s-5) var(--s-6);
+  display: grid; gap: var(--s-5) var(--s-4);
+  grid-template-columns: 1fr;
 }
+.card { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 
-.device-figure {
+/* The tile: the board photo, which the relief flies in over. A fixed shape so
+   the five tiles line up however differently the boards are proportioned; each
+   photo is contained inside, never cropped. */
+.card-art {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 11;
   background: var(--surface-2);
+  border: 1px solid var(--line-1);
   border-radius: var(--r-2);
   overflow: hidden;
+  overflow: clip;
 }
-.device-figure > img {
+.card-photo {
   position: absolute; inset: var(--s-4);
   width: calc(100% - 2 * var(--s-4)); height: calc(100% - 2 * var(--s-4));
   object-fit: contain;
 }
+/* While the relief runs, hide the plain photo under it; without the relief
+   (no JS / no WebGL) the photo stays as the picture. */
+.card-art.pixel-relief-active .card-photo { opacity: 0; }
 
-.device-link { display: grid; gap: var(--s-1); text-decoration: none; }
-.device-name { font-size: 19px; font-weight: 600; line-height: 1.3; letter-spacing: -0.008em; }
-.device-spec { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--gray-2); letter-spacing: -0.01em; }
-.device-spec .sep { margin: 0 2px; }
-.device-desc { margin-top: var(--s-2); max-width: 58ch; font-size: 15px; color: var(--gray-1); }
-.device-link:hover .device-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.device-source { justify-self: start; }
-
-.stage { display: none; }
+.card-link {
+  align-self: start;
+  font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em;
+  color: var(--white); text-decoration: none;
+}
+.card-link:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.card-spec { font-family: var(--mono); font-size: 12.5px; font-weight: 500; color: var(--gray-2); letter-spacing: -0.01em; }
+.card-spec .sep { margin: 0 2px; }
+/* The description stays in the page for screen readers and search engines; the
+   tile itself shows only the name and spec. */
+.card-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .legal {
   max-width: 74ch;
@@ -159,105 +169,53 @@ h1, h2, p, ol { margin: 0; }
   color: var(--gray-2);
 }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
-  padding: 11px 20px;
-  border: 1px solid transparent;
-  border-radius: var(--r-2);
-  font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background var(--d-1) var(--e-out), transform 90ms var(--e-out);
-}
-.btn.solid { background: var(--white); color: var(--black); }
-.btn.solid:hover { background: #E2E5EA; }
-.btn:active { transform: scale(0.972); }
-
 /* ==========================================================================
-   Bench layout: with JS (it drives the stage) and where the box fits the
-   window without the page scrolling.
+   Wide layout: three tiles over two, the lower two centred under the gaps.
    ========================================================================== */
 
-@media (min-width: 900px) and (min-height: 600px) {
-  html.js, html.js body { height: 100%; }
+@media (min-width: 900px) {
+  .box { max-width: 1120px; }
 
-  .js .page { height: 100svh; justify-content: center; padding: var(--s-5); }
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--s-5);
+  }
+  .card { grid-column: span 2; }              /* top row: cols 1-2, 3-4, 5-6 */
+  .card:nth-child(4) { grid-column: 2 / span 2; }   /* bottom row: centred under the gaps */
+  .card:nth-child(5) { grid-column: 4 / span 2; }
+}
 
-  .js .box {
-    max-width: 1180px;
+/* On a desktop-sized window the whole gallery fits the box with no page scroll —
+   the same instrument-panel feel as the board pages. The two tile rows split the
+   height and each tile's art fills whatever is left above its name. */
+@media (min-width: 900px) and (min-height: 640px) {
+  html, body { height: 100%; }
+  .page { height: 100svh; justify-content: center; padding: var(--s-5); }
+
+  .box {
     flex: 1 1 auto;
-    max-height: 760px;
+    max-height: 860px;
     min-height: 0;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
-  .js .box-body { display: grid; grid-template-columns: 384px minmax(0, 1fr); min-height: 0; }
+  .box-body { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  .intro { padding: var(--s-5) var(--s-5) var(--s-4); }
+  .intro h1 { font-size: 28px; }
 
-  /* list */
-  .js .index { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
-  .js .intro { padding: var(--s-6) var(--s-5) var(--s-4); }
-  .js .intro h1 { font-size: 30px; }
-  .js .devices { border-top: 1px solid var(--line-1); }
-  .js .device { display: block; padding: 0; border-top: 1px solid var(--line-1); }
-  .js .devices > .device:first-child { border-top: 0; }
-  .js .device-figure { display: none; }
-  .js .device-source { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* keep each board's source reachable for screen readers, like .device-desc */
-  .js .device-source:focus-visible { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }  /* reveal on keyboard focus so the ring lands on something visible */
-  .js .device-desc { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* keep it for screen readers */
-
-  .js .device-link {
-    position: relative;
-    padding: 14px var(--s-5);
-    gap: 2px;
-    border-left: 2px solid transparent;
-    transition: background var(--d-1) var(--e-out), border-color var(--d-1) var(--e-out);
-  }
-  .js .device-name { font-size: 17px; font-weight: 600; }
-  .js .device-link:focus-visible { outline-offset: -2px; }  /* keep the ring inside the clipped list */
-  .js .device-link:hover .device-name { text-decoration: none; }
-  .js .device:not(.is-current) .device-link:hover { background: var(--surface-1); }
-  .js .device.is-current .device-link { background: var(--surface-2); border-left-color: var(--white); }
-  .js .device.is-current .device-name { color: var(--white); }
-  .js .device:not(.is-current) .device-name { color: var(--gray-1); }
-
-  /* stage */
-  .js .stage {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto;
-    gap: var(--s-4);
-    min-width: 0; min-height: 0;
-    padding: var(--s-6);
-    border-left: 1px solid var(--line-1);
-    background: var(--surface-2);
-  }
-  .js .stage-art {
-    position: relative;
+  .grid {
     min-height: 0;
-    cursor: pointer;
-    outline: none;
-    border-radius: var(--r-2);
+    padding: 0 var(--s-6) var(--s-6);
+    grid-template-rows: 1fr 1fr;
+    gap: var(--s-4) var(--s-5);
   }
-  .js .stage-art:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .js .stage-photo {
-    position: absolute; inset: 0;
-    width: 100%; height: 100%;
-    object-fit: contain;
-    transition: opacity var(--d-2) var(--e-out);
+  .card:nth-child(-n+3) { grid-row: 1; }
+  .card:nth-child(n+4)  { grid-row: 2; }
+  .card-art {
+    aspect-ratio: auto;
+    flex: 1 1 auto;
+    min-height: 0;
   }
-  .js .stage-art.pixel-relief-active .stage-photo { opacity: 0; }
-
-  .js .stage-fig {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-4);
-    font-size: 13px; color: var(--gray-2);
-  }
-  .js .stage-hint { color: var(--gray-2); white-space: nowrap; }
-  @media (hover: none) { .js .stage-hint { display: none; } }  /* touch has no hover/tilt, so drop the hint */
-
-  .js .stage-info { display: grid; gap: var(--s-4); }
-  .js .stage-desc { max-width: 60ch; font-size: 15px; color: var(--gray-1); min-height: 4.8em; }
-  .js .stage-actions { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; }
-  .js .stage-open-name { white-space: nowrap; }
-
 }
 
 /* ==========================================================================
