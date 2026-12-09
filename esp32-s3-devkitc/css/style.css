@@ -292,7 +292,7 @@ body[data-state="error"] .view .readout .ph { color: var(--err); }
 /* ---- controls ---------------------------------------------------------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); padding: 11px 20px; border: 1px solid transparent; border-radius: var(--r-2); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: background var(--d-1) var(--e-out), border-color var(--d-1) var(--e-out), color var(--d-1) var(--e-out), opacity var(--d-1) var(--e-out), transform 90ms var(--e-out); transform: scale(1); }
 .btn.solid { background: var(--white); color: var(--black); }
-.btn.solid:not(:disabled):hover { background: #fff; }
+.btn.solid:not(:disabled):hover { background: #E2E5EA; }
 .btn.ghost { background: transparent; color: var(--white); border-color: var(--line-2); }
 .btn.ghost:hover { border-color: var(--white); }
 .btn:not(:disabled):active { transform: scale(0.972); }
@@ -574,3 +574,6 @@ a, button, label, select, input, .btn, .railbtn, .tabbtn, [role="button"] {
 @media (max-width: 640px) {
   .fig-relief { flex: none; height: 190px; max-height: none; }
 }
+
+.btn.danger { color: var(--err); border-color: color-mix(in srgb, var(--err) 45%, var(--line-2)); }
+.btn.danger:hover { border-color: var(--err); background: color-mix(in srgb, var(--err) 12%, transparent); }

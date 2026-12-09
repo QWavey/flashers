@@ -610,7 +610,7 @@ body[data-state="error"] .view .readout .ph { color: var(--err); }
               transform 90ms var(--e-out);
 }
 .btn.solid { background: var(--white); color: var(--black); }
-.btn.solid:not(:disabled):hover { background: #fff; }
+.btn.solid:not(:disabled):hover { background: #E2E5EA; }
 .btn.ghost { background: transparent; color: var(--white); border-color: var(--line-2); }
 .btn.ghost:hover { border-color: var(--white); }
 .btn:not(:disabled):active { transform: scale(0.972); }

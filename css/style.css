@@ -172,7 +172,7 @@ h1, h2, p, ol { margin: 0; }
   transition: background var(--d-1) var(--e-out), transform 90ms var(--e-out);
 }
 .btn.solid { background: var(--white); color: var(--black); }
-.btn.solid:hover { background: #fff; }
+.btn.solid:hover { background: #E2E5EA; }
 .btn:active { transform: scale(0.972); }
 
 /* ==========================================================================
