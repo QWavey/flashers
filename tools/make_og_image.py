@@ -17,11 +17,11 @@ OUT = ROOT / 'assets' / 'og.png'
 DEVICE = ROOT / 'assets' / 'devices' / 'watch-badusb.webp'   # the colourful one reads best as a thumbnail
 
 W, H = 1200, 630
-BG = (10, 10, 11)        # --surface-1
-STAGE = (16, 16, 19)     # --surface-2
-WHITE = (245, 245, 247)
-GRAY1 = (161, 161, 166)
-GRAY2 = (138, 138, 143)
+BG = (16, 18, 22)        # --surface-1 (#101216), the box
+STAGE = (21, 24, 29)     # --surface-2 (#15181D), the stage
+WHITE = (244, 245, 247)
+GRAY1 = (170, 173, 180)
+GRAY2 = (131, 134, 141)
 PAD = 64
 COLUMNS = 76             # pixels across the device: coarse enough that the squares read as the site's grid
 GAP = 0.2               # share of a cell left as background between pixels
@@ -68,15 +68,17 @@ def main():
     draw.rectangle([stage_x, 0, W, H], fill=STAGE)
     device_pixels(draw, (stage_x + 36, 46, W - 36, H - 46))
 
-    # Left: wordmark and headline.
-    brand = ImageFont.truetype(MONO, 22)
-    h1 = ImageFont.truetype(ARIAL_BD, 72)
+    # Left: wordmark and headline. The wordmark is the sans now (mono is for data).
+    brand = ImageFont.truetype(ARIAL_BD, 24)
+    brand_sub = ImageFont.truetype(ARIAL, 24)
+    h1 = ImageFont.truetype(ARIAL_BD, 70)
     body = ImageFont.truetype(ARIAL, 27)
 
-    draw.text((PAD, PAD + 6), 'FLASHERS', font=brand, fill=WHITE)
-    draw.text((PAD + 148, PAD + 6), '\u00b7  QWavey', font=brand, fill=GRAY2)
+    draw.text((PAD, PAD + 4), 'FLASHERS', font=brand, fill=WHITE)
+    x = PAD + draw.textlength('FLASHERS', font=brand) + 16
+    draw.text((x, PAD + 4), '\u00b7  QWavey', font=brand_sub, fill=GRAY2)
     draw.text((PAD, 232), 'Pick a', font=h1, fill=WHITE)
-    draw.text((PAD, 232 + 82), 'board.', font=h1, fill=WHITE)
+    draw.text((PAD, 232 + 80), 'board.', font=h1, fill=WHITE)
 
     lines = ['Browser flashers for five USB boards.', 'Firmware over WebUSB or WebSerial,', 'straight from the tab. No toolchain.']
     y = 232 + 82 + 118
