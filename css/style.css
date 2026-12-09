@@ -114,7 +114,6 @@ h1, h2, p, ol { margin: 0; }
 .device-source:hover, .stage-source:hover { color: var(--white); }
 
 .needs { font-size: 13px; color: var(--gray-2); }
-.why { display: none; }
 
 .intro { padding: var(--s-6) var(--s-5) var(--s-5); }
 .intro h1 {
