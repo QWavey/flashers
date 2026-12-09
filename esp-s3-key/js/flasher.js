@@ -301,9 +301,14 @@ async function runFlash() {
       // is checked. Bricked-before is the recovery flow — app-only
       // reflash leaves bricked=true in NVS, so we must wipe the whole
       // chip. See flashers-hub README section on recovery.
-      eraseAll: (document.getElementById('fullErase')?.checked
-              || document.getElementById('brickedBefore')?.checked)
-              ?? false,
+      // Full-erase only when the image set includes the bootloader (a part at
+      // 0x0). An app-only image (a custom .bin/.espkg at the app offset) must
+      // never trigger a whole-chip erase, or the bootloader is wiped and the
+      // board will not boot. The default manifest flow includes 0x0, so it is
+      // unchanged; this guards only the custom-file path.
+      eraseAll: images.some(p => p.address === 0)
+              && !!(document.getElementById('fullErase')?.checked
+              || document.getElementById('brickedBefore')?.checked),
       compress: true,
       reportProgress: (fileIndex, written, fileTotal) => {
         const done = (before[fileIndex] || 0) + written;

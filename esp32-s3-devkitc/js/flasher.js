@@ -329,9 +329,14 @@ async function runFlash() {
       // is checked. Bricked-before is the recovery flow — reflashing the
       // app alone leaves the bricked flag in NVS, so the device boots
       // right back into brick mode. Full erase wipes NVS + WiFi creds.
-      eraseAll: (document.getElementById('fullErase')?.checked
-              || document.getElementById('brickedBefore')?.checked)
-              ?? CFG.eraseAll,
+      // Full-erase only when the image set includes the bootloader (a part at
+      // 0x0). An app-only image (a custom .bin at the app offset) must never
+      // trigger a whole-chip erase, or the bootloader is wiped and the board
+      // will not boot. The default manifest flow includes 0x0, so it is
+      // unchanged; this guards only the custom-file path.
+      eraseAll: images.some(p => p.address === 0)
+              && !!(document.getElementById('fullErase')?.checked
+              || document.getElementById('brickedBefore')?.checked),
       compress: CFG.compress,
       reportProgress: (fileIndex, written, fileTotal) => {
         const done = (before[fileIndex] || 0) + written;
