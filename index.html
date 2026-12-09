@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Flashers</title>
 <meta name="description" content="Browser flashers for five USB boards: the Rubber Ducky Mk II, the ESP32-S3 Key, an AMOLED watch, the ESP32-S3-DevKitC and an ESP32-P4 hub. Firmware goes on over WebUSB or WebSerial from Chrome or Edge.">
 <meta name="color-scheme" content="dark">
@@ -55,7 +58,7 @@
         </div>
 
         <ol class="devices">
-          <li class="device" data-photo="./assets/devices/rubberless-ducky.webp" data-fig="Hak5 USB Rubber Ducky Mk II, board and case">
+          <li class="device" id="rubberless-ducky" data-photo="./assets/devices/rubberless-ducky.webp" data-fig="Hak5 USB Rubber Ducky Mk II, board and case">
             <div class="device-figure"><img src="./assets/devices/rubberless-ducky.webp" alt="USB Rubber Ducky Mk II, the bare board next to the closed case" width="740" height="900" loading="lazy" decoding="async"></div>
             <a class="device-link" href="./rubberless-ducky/">
               <h2 class="device-name">Rubberless-Ducky</h2>
@@ -67,7 +70,7 @@
             <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky" target="_blank" rel="noopener">Firmware source <span aria-hidden="true">&#8599;</span></a>
           </li>
 
-          <li class="device" data-photo="./assets/devices/esp-s3-key.webp" data-fig="ESP32-S3 Key in its clear case">
+          <li class="device" id="esp-s3-key" data-photo="./assets/devices/esp-s3-key.webp" data-fig="ESP32-S3 Key in its clear case">
             <div class="device-figure"><img src="./assets/devices/esp-s3-key.webp" alt="ESP32-S3 Key, a USB-A stick in a clear case" width="900" height="645" loading="lazy" decoding="async"></div>
             <a class="device-link" href="./esp-s3-key/">
               <h2 class="device-name">ESP32-S3 Key</h2>
@@ -78,7 +81,7 @@
             <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3" target="_blank" rel="noopener">Firmware source <span aria-hidden="true">&#8599;</span></a>
           </li>
 
-          <li class="device" data-photo="./assets/devices/watch-badusb.webp" data-fig="Waveshare ESP32-S3-Touch-AMOLED-2.06">
+          <li class="device" id="watch-badusb" data-photo="./assets/devices/watch-badusb.webp" data-fig="Waveshare ESP32-S3-Touch-AMOLED-2.06">
             <div class="device-figure"><img src="./assets/devices/watch-badusb.webp" alt="Waveshare ESP32-S3 AMOLED watch board with its strap" width="482" height="543" loading="lazy" decoding="async"></div>
             <a class="device-link" href="./watch-badusb/">
               <h2 class="device-name">ESP-Watch-BadUSB</h2>
@@ -90,7 +93,7 @@
             <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/watch-s3" target="_blank" rel="noopener">Firmware source <span aria-hidden="true">&#8599;</span></a>
           </li>
 
-          <li class="device" data-photo="./assets/devices/esp32-s3-devkitc.webp" data-fig="Espressif ESP32-S3-DevKitC-1">
+          <li class="device" id="esp32-s3-devkitc" data-photo="./assets/devices/esp32-s3-devkitc.webp" data-fig="Espressif ESP32-S3-DevKitC-1">
             <div class="device-figure"><img src="./assets/devices/esp32-s3-devkitc.webp" alt="Espressif ESP32-S3-DevKitC-1 development board" width="900" height="392" loading="lazy" decoding="async"></div>
             <a class="device-link" href="./esp32-s3-devkitc/">
               <h2 class="device-name">ESP32-S3-DevKitC-BadUSB</h2>
@@ -101,7 +104,7 @@
             <a class="device-source" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/devkitc-s3" target="_blank" rel="noopener">Firmware source <span aria-hidden="true">&#8599;</span></a>
           </li>
 
-          <li class="device" data-photo="./assets/devices/esp32-p4-hub-keylogger.webp" data-fig="Spotpear ESP32-P4-MINI-B-M-EXT">
+          <li class="device" id="esp32-p4-hub-keylogger" data-photo="./assets/devices/esp32-p4-hub-keylogger.webp" data-fig="Spotpear ESP32-P4-MINI-B-M-EXT">
             <div class="device-figure"><img src="./assets/devices/esp32-p4-hub-keylogger.webp" alt="Spotpear ESP32-P4 Mini board stack with four USB-C ports" width="837" height="675" loading="lazy" decoding="async"></div>
             <a class="device-link" href="./esp32-p4-hub-keylogger/">
               <h2 class="device-name">ESP32-P4 Hub Keylogger</h2>
@@ -143,6 +146,6 @@
 </div>
 
 <script src="./js/pixel-relief.js?v=1"></script>
-<script src="./js/home.js?v=1"></script>
+<script src="./js/home.js?v=3"></script>
 </body>
 </html>

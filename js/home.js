@@ -23,6 +23,7 @@
   var devices = Array.prototype.map.call(document.querySelectorAll('.device'), function (li) {
     return {
       el: li,
+      id: li.id,
       photo: li.getAttribute('data-photo'),
       fig: li.getAttribute('data-fig'),
       name: li.querySelector('.device-name').textContent.trim(),
@@ -47,14 +48,27 @@
   var relief = null;
   var current = -1;
 
+  // A URL hash like #esp32-s3-devkitc names a board, so a link can open the hub
+  // with that board already on the stage. In the stacked layout the browser also
+  // scrolls to the matching <li id> on its own. Returns -1 when the hash names no board.
+  function indexFromHash() {
+    var slug = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    for (var i = 0; i < devices.length; i++) if (devices[i].id && devices[i].id === slug) return i;
+    return -1;
+  }
+
   // Only the bench layout shows the stage; building the relief on a phone would
   // read a photo and run a WebGL loop no one sees. Mount when the layout turns
   // on, tear down when it turns off.
   function sync() {
     document.documentElement.classList.toggle('js', bench.matches);
     if (bench.matches && !relief) {
+      // Start on the board the URL names, else the first. Mount the relief on that
+      // board's photo so its fly-in shows the right one, with no extra swap.
+      var start = indexFromHash();
+      if (start < 0) start = 0;
       relief = PixelRelief.mount(art, {
-        source: devices[0].photo,
+        source: devices[start].photo,
         cell: 5,                 // pixels about 5 CSS px across; the module re-grids on resize
         background: '#101013',   // = --surface-2, the stage colour, so the gaps vanish
         fit: 'contain',
@@ -65,7 +79,7 @@
         intro: (reduced.matches || /[?&]still\b/.test(location.search)) ? 0 : 1600,
       });
       current = -1;
-      select(0, false);
+      select(start, false);   // set caption/row/button; the relief already shows this board
     } else if (!bench.matches && relief) {
       relief.destroy();
       relief = null;
@@ -104,6 +118,13 @@
   // The stage art is the board drawn as a relief: pointing tilts it and a click
   // ripples it (handled inside the relief module). It does not navigate; the
   // "Open the … flasher" button below it does, and so does every list row.
+
+  // Follow the hash if it changes (a link clicked while the hub is open).
+  addEventListener('hashchange', function () {
+    if (!bench.matches) return;
+    var i = indexFromHash();
+    if (i >= 0) select(i, true);
+  });
 
   bench.addEventListener('change', sync);
   sync();
