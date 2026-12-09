@@ -215,3 +215,22 @@ overflow, so `hidden` made the box a scroll container that a `focus()` could
 shove out of alignment. And the box's height comes from flex, not from
 `100svh - <a number>`: the moment the legal line wrapped, the magic number was
 wrong and the page started scrolling.
+
+## Refinement pass (de-slop)
+
+The sections above record the original intent. A later pass across the hub and all
+five board pages adjusted three things so the pages read as designed rather than
+AI-generated, without changing the structure:
+
+- **Off pure black.** The page is a real near-black ink, not `#000`, and surfaces step
+  up from it: page `#0A0B0D`, box `#101216`, slab/stage `#15181D`, lines `#23262D` /
+  `#363B44`. Text `#F4F5F7` / `#AAADB4` / `#83868D`. Pure black on a screen reads as the
+  unfinished default; a near-black with stepped surfaces reads as a lit panel.
+- **Monospace is for real data only.** Specs, hex IDs, byte counts and the log stay
+  monospace. The nav, wordmark, step labels, status, captions and prose moved to the
+  sans, so the page no longer reads as an all-monospace terminal mock-up.
+- **Calmer view heading.** Lighter weight (600), less crushed tracking (−0.016em),
+  smaller clamp — a functional title, not an oversized hero.
+
+The no-scroll instrument-panel layout, the page map, the step rail and the hold-to-flash
+gate are unchanged, and every page still shows no page scroll.

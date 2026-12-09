@@ -7,7 +7,7 @@ one covers the hub. Same rule as that one: **a value not in this document is a b
 ## Direction
 
 The hub speaks the board pages' language so the site reads as one tool: one box on a
-true-black field, white type, Archivo for words and IBM Plex Mono for values, 16px
+near-black field, white type, Archivo for words and IBM Plex Mono for values, 16px
 radius on the box. It adds one thing of its own, the **stage** — the board you are
 pointing at, drawn as a relief of square pixels. That relief is the site's signature
 look; it lives here, on the one page that is about choosing, not on the task pages,
@@ -64,14 +64,14 @@ state here (nothing on the hub is live); it is only the focus ring.
 
 | Token | Value | Use |
 |---|---|---|
-| `--black` | `#000000` | page |
-| `--surface-1` | `#0A0A0B` | the box |
-| `--surface-2` | `#101013` | the stage, the current row, the figure panels |
-| `--line-1` | `#1F1F23` | hairline at rest |
-| `--line-2` | `#34343B` | hairline on hover/focus |
-| `--white` | `#F5F5F7` | headings, board names, button text |
-| `--gray-1` | `#A1A1A6` | descriptions |
-| `--gray-2` | `#8A8A8F` | meta, spec lines, captions |
+| `--black` | `#0A0B0D` | page |
+| `--surface-1` | `#101216` | the box |
+| `--surface-2` | `#15181D` | the stage, the current row, the figure panels |
+| `--line-1` | `#23262D` | hairline at rest |
+| `--line-2` | `#363B44` | hairline on hover/focus |
+| `--white` | `#F4F5F7` | headings, board names, button text |
+| `--gray-1` | `#AAADB4` | descriptions |
+| `--gray-2` | `#83868D` | meta, spec lines, captions |
 | `--accent` | `#FF6A13` | focus ring only |
 
 ## Type
