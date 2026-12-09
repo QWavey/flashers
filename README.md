@@ -1,21 +1,33 @@
 # QWavey flashers
 
-Browser-based firmware flashers for the QWavey hardware family. The repo holds one GitHub Pages site with a card for each device, and each device has its own subfolder.
+Browser-based firmware flashers for the QWavey hardware family. The repo holds one GitHub Pages site. Its hub lists every board; each board has its own self-contained subfolder.
 
 **Live:** https://qwavey.github.io/flashers/
 **Repo:** https://github.com/QWavey/flashers (Pages serves the `main` branch, root folder)
 
+## The hub
+
+`index.html` is the hub. On a wide window it shows the boards as a list on the left and a stage on the right: pointing at a board draws it on the stage as a pixel relief (a WebGL grid that tilts to the pointer and ripples on click), with its description and an "Open the ... flasher" button. On a phone or a short window, or with JavaScript off, it falls back to a plain stacked list, every board with its own photo and full text. The stage art is built from real product photos cut out of their backgrounds by `tools/make_device_photos.py` into `assets/devices/*.webp`; see `tools/device-photos/SOURCES.md` for where each photo came from. `js/pixel-relief.js` is the WebGL module and `js/home.js` wires the stage.
+
 ## Layout
 
 ```
-index.html                              - the hub (3 cards)
-css/style.css   favicon.svg             - hub design tokens
-watch-badusb/       ESP-Watch-BadUSB    - ESP32-S3 Touch-AMOLED 2.06" watch port
-  index.html + firmware/*.bin           →  qwavey.github.io/flashers/watch-badusb/
-rubberless-ducky/   Rubberless-Ducky    - Hak5 USB Rubber Ducky Mk II open firmware
-  index.html + firmware.hex             →  qwavey.github.io/flashers/rubberless-ducky/
-esp-s3-key/         ESP-S3-Key BadUSB   - the ESP32-S3-Dongle "USB key" BadUSB
-  index.html + firmware/*.bin           →  qwavey.github.io/flashers/esp-s3-key/
+index.html                                  - the hub
+css/style.css   favicon.svg                 - hub styles and icon
+js/pixel-relief.js  js/home.js              - the stage: pixel relief + wiring
+js/traced-draw.js                           - draw-on for the board pages' traced figures
+assets/devices/*.webp                       - cut-out board photos for the stage
+tools/make_device_photos.py                 - rebuilds assets/devices from tools/device-photos/
+rubberless-ducky/   Rubberless-Ducky        - Hak5 USB Rubber Ducky Mk II open firmware
+  index.html + firmware.hex                 →  qwavey.github.io/flashers/rubberless-ducky/
+esp-s3-key/         ESP32-S3 Key            - the ESP32-S3 "USB key" dongle BadUSB
+  index.html + firmware/*.bin               →  qwavey.github.io/flashers/esp-s3-key/
+watch-badusb/       ESP-Watch-BadUSB        - ESP32-S3 Touch-AMOLED 2.06" watch port
+  index.html + firmware/*.bin               →  qwavey.github.io/flashers/watch-badusb/
+esp32-s3-devkitc/   DevKitC-BadUSB          - plain ESP32-S3-DevKitC-1, web-driven
+  index.html + firmware/*.bin               →  qwavey.github.io/flashers/esp32-s3-devkitc/
+esp32-p4-hub-keylogger/  P4 Hub Keylogger   - Spotpear ESP32-P4 Mini (P4 + C6), one page
+  index.html + firmware/{p4,c6}/*.bin       →  qwavey.github.io/flashers/esp32-p4-hub-keylogger/
 ```
 
 Each subfolder is a self-contained static site with its own `index.html`, `css/`, `js/`, and firmware image. Each one can be opened directly by URL and is linked from the hub. Links between them are relative, so the whole tree deploys as one site.
@@ -26,9 +38,11 @@ This repo holds only the deployable web site and image for each device. The firm
 
 | Device | Flasher (this repo) | Firmware source |
 |---|---|---|
-| ESP32-S3 Touch-AMOLED watch | `watch-badusb/` | [QWavey/ESP-Watch-BadUSB](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/watch-s3) (port of the ESP-S3-Key firmware to the watch hardware) |
-| ESP32-S3 Key (USB-A dongle) | `esp-s3-key/` | [QWavey/ESP-S3-Key-BadUSB](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3) |
-| Hak5 USB Rubber Ducky Mk II | `rubberless-ducky/` | [QWavey/Rubberless-Ducky](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky) |
+| Hak5 USB Rubber Ducky Mk II | `rubberless-ducky/` | [boards/rubberless-ducky](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky) |
+| ESP32-S3 Key (USB-A dongle) | `esp-s3-key/` | [boards/key-s3](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/key-s3) |
+| ESP32-S3 Touch-AMOLED watch | `watch-badusb/` | [boards/watch-s3](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/watch-s3) (port of the ESP32-S3 Key firmware to the watch) |
+| ESP32-S3-DevKitC-1 | `esp32-s3-devkitc/` | [boards/devkitc-s3](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/devkitc-s3) |
+| Spotpear ESP32-P4 Mini (P4 + C6) | `esp32-p4-hub-keylogger/` | [boards/esp32-p4-hub-keylogger](https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/esp32-p4-hub-keylogger) |
 
 The flashers are generated by [QWavey/flasher-forge](https://github.com/QWavey/flasher-forge), a Python GUI and tracer that turns a photo and a firmware image into a WebSerial or WebUSB flasher project. FlasherForge is the builder. The sites it outputs land in this repo.
 
@@ -45,5 +59,6 @@ Those old URLs still work. The plan is to keep one deploy per device family in t
 
 1. Build the flasher site with FlasherForge (`python flasher-out/build_*.py`).
 2. Copy the generated folder in as a sibling of the existing ones, for example `flashers/my-new-device/`.
-3. Add a card to `index.html` that links to `./my-new-device/`.
-4. Commit and push. Pages redeploys from `main`.
+3. Add a board photo to `tools/device-photos/`, note it in `tools/device-photos/SOURCES.md`, wire it into `tools/make_device_photos.py`, and run that script to write `assets/devices/my-new-device.webp`.
+4. Add a `<li class="device">` to `index.html` (copy an existing one): point `data-photo` and the `<img>` at the new webp, set the name, spec line, description, and the `./my-new-device/` and firmware-source links.
+5. Commit and push. Pages redeploys from `main`.
