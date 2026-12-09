@@ -30,10 +30,13 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / 'tools' / 'device-photos'
 OUT = ROOT / 'assets' / 'devices'
 
-# id: (source file, flood-fill step tolerance, shadow lift, rotate degrees counter-clockwise)
+# id: (source, flood tolerance, shadow lift, rotate ccw, [canny_lo, canny_hi, close_k])
+# The last three are optional per-device cut-out tuning (default 18/54/0).
 DEVICES = {
     'rubberless-ducky':       ('rubberless-ducky.jpg', 4, 0.10, 0),
-    'esp-s3-key':             ('esp-s3-key.jpg', 3, 0.10, 0),
+    # Chromed USB-A plug sits almost on the light background: lower Canny thresholds wall more of
+    # its outline, and a closing bridges the gaps the fill still punches into the plug's flat face.
+    'esp-s3-key':             ('esp-s3-key.jpg', 3, 0.10, 0, 10, 34, 15),
     'watch-badusb':           ('watch-badusb.jpg', 4, 0.16, 0),
     'esp32-s3-devkitc':       ('esp32-s3-devkitc.png', None, 0.14, 90),
     'esp32-p4-hub-keylogger': ('esp32-p4-hub-keylogger.jpg', 4, 0.14, 0),
@@ -62,16 +65,19 @@ def fill_holes(mask, rgb):
     return out
 
 
-def cut_out(rgb, tolerance):
+def cut_out(rgb, tolerance, canny_lo=18, canny_hi=54, close_k=0):
     """Mask of the product: everything the border flood fill cannot reach.
 
     Bright metal (a USB plug) on a white sweep differs from the background by less than the
     background's own gradient, so the fill alone would run straight into it. Edges are therefore
-    drawn in as walls first: the plug's outline stops the fill even where its face is near-white."""
+    drawn in as walls first: the plug's outline stops the fill even where its face is near-white.
+    A subject whose metal is especially close to the background (the ESP32-S3 Key's chromed USB-A
+    plug) needs lower Canny thresholds so more of the outline is walled, and a closing to bridge
+    the gaps the fill still punches into the plug's flat face: pass canny_lo/canny_hi/close_k."""
     h, w = rgb.shape[:2]
     reached = np.zeros((h + 2, w + 2), np.uint8)
     img = np.array(rgb, dtype=np.uint8, copy=True)
-    edges = cv2.Canny(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY), 18, 54)
+    edges = cv2.Canny(cv2.cvtColor(img, cv2.COLOR_RGB2GRAY), canny_lo, canny_hi)
     img[cv2.dilate(edges, np.ones((3, 3), np.uint8)) > 0] = 0
     flags = 4 | cv2.FLOODFILL_MASK_ONLY | (255 << 8)
     diff = (tolerance,) * 3
@@ -86,17 +92,22 @@ def cut_out(rgb, tolerance):
                 cv2.floodFill(img, reached, (x, y), 0, diff, diff, flags)
     fg = reached[1:-1, 1:-1] == 0
     fg = ndimage.binary_opening(fg, iterations=2)
+    if close_k:
+        fg = ndimage.binary_closing(fg, structure=np.ones((close_k, close_k), bool))
 
     # Background the fill cannot reach because the product encloses it (the gap between a watch body
     # and its strap). It is the studio white itself: large, almost pure white and flat. Metal and clear
     # plastic inside the product stay below that (measured: mean 244 at most against 254 for the gap).
-    light = rgb.min(axis=2).astype(np.float32)
-    pockets, n = ndimage.label(fg & (light > 240))
-    for i in range(1, n + 1):
-        pocket = pockets == i
-        vals = light[pocket]
-        if pocket.sum() > fg.sum() * 0.01 and vals.mean() > 250 and vals.std() < 5:
-            fg &= ~ndimage.binary_dilation(pocket, iterations=2)
+    # Skipped when a closing is in use: that subject is a solid object (no strap gap), and the closing
+    # makes its bright metal flat enough to be mistaken for an enclosed pocket and wrongly removed.
+    if not close_k:
+        light = rgb.min(axis=2).astype(np.float32)
+        pockets, n = ndimage.label(fg & (light > 240))
+        for i in range(1, n + 1):
+            pocket = pockets == i
+            vals = light[pocket]
+            if pocket.sum() > fg.sum() * 0.01 and vals.mean() > 250 and vals.std() < 5:
+                fg &= ~ndimage.binary_dilation(pocket, iterations=2)
 
     # Trim the light fringe the edge walls leave around the outline.
     return ndimage.binary_erosion(fg, iterations=2)
@@ -112,14 +123,14 @@ def keep_large(mask, rgb, share=0.02):
     return fill_holes(keep, rgb)
 
 
-def process(dev_id, name, tolerance, lift, rotate):
+def process(dev_id, name, tolerance, lift, rotate, canny_lo=18, canny_hi=54, close_k=0):
     im = Image.open(SRC / name)
     if tolerance is None:
         rgba = np.asarray(im.convert('RGBA'))
         rgb, mask = rgba[..., :3], rgba[..., 3] >= 128
     else:
         rgb = np.asarray(im.convert('RGB'))
-        mask = cut_out(rgb, tolerance)
+        mask = cut_out(rgb, tolerance, canny_lo, canny_hi, close_k)
     mask = keep_large(mask, rgb)
 
     ys, xs = np.nonzero(mask)
