@@ -117,8 +117,10 @@
       hoverTimer = setTimeout(function () { select(i, true); }, 90);
     });
     d.el.addEventListener('pointerleave', function () { clearTimeout(hoverTimer); });
-    d.el.querySelector('.device-link').addEventListener('focus', function () {
-      if (bench.matches) select(i, true);
+    d.el.querySelector('.device-link').addEventListener('focus', function (e) {
+      // Keyboard focus moves the stage; a tap/click also focuses the link in Chromium and
+      // would start a fly-in just as the page navigates away, so limit this to :focus-visible.
+      if (bench.matches && e.target.matches(':focus-visible')) select(i, true);
     });
   });
 

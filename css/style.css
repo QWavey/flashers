@@ -213,6 +213,7 @@ h1, h2, p, ol { margin: 0; }
   .js .device-name { font-size: 17px; font-weight: 600; }
   .js .device-link:focus-visible { outline-offset: -2px; }  /* keep the ring inside the clipped list */
   .js .device-link:hover .device-name { text-decoration: none; }
+  .js .device:not(.is-current) .device-link:hover { background: var(--surface-1); }
   .js .device.is-current .device-link { background: var(--surface-2); border-left-color: var(--white); }
   .js .device.is-current .device-name { color: var(--white); }
   .js .device:not(.is-current) .device-name { color: var(--gray-1); }
@@ -244,7 +245,7 @@ h1, h2, p, ol { margin: 0; }
   .js .stage-art.pixel-relief-active .stage-photo { opacity: 0; }
 
   .js .stage-fig {
-    display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4);
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-1) var(--s-4);
     font-size: 13px; color: var(--gray-2);
   }
   .js .stage-hint { color: var(--gray-2); white-space: nowrap; }
