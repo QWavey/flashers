@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qwavey.github.io/flashers/sitemap.xml
