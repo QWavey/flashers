@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found &middot; Flashers</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="https://qwavey.github.io/flashers/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Self-contained: GitHub Pages serves this for any missing path at its own URL,
+     so relative links to the site's css would break. Everything is inline and the
+     links are absolute. -->
+<style>
+  :root {
+    --black:#000; --surface-1:#0A0A0B; --surface-2:#101013;
+    --line-1:#1F1F23; --line-2:#34343B;
+    --white:#F5F5F7; --gray-1:#A1A1A6; --gray-2:#8A8A8F;
+    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{
+    margin:0; min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:16px; padding:24px 16px;
+    background:var(--black); color:var(--white);
+    font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid #FF6A13; outline-offset:3px; border-radius:3px}
+  .box{
+    width:100%; max-width:560px;
+    background:var(--surface-1); border:1px solid var(--line-1); border-radius:16px;
+    overflow:hidden;
+  }
+  .box-top{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:12px 24px; border-bottom:1px solid var(--line-1);
+  }
+  .brand{font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:0.07em}
+  .brand .sep,.brand .ver{color:var(--gray-2); font-weight:400}
+  .code{font-family:var(--mono); font-size:12px; letter-spacing:0.1em; color:var(--gray-2); text-transform:uppercase}
+  .body{padding:40px 24px}
+  h1{margin:0; font-size:clamp(28px,5vw,38px); font-weight:700; line-height:1.1; letter-spacing:-0.03em}
+  p{margin:12px 0 0; max-width:48ch; font-size:15px; color:var(--gray-1)}
+  .actions{margin-top:24px; display:flex; gap:24px; align-items:center; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:11px 20px; border-radius:8px;
+    background:var(--white); color:var(--black);
+    font-size:14px; font-weight:600; text-decoration:none;
+    transition:background 160ms cubic-bezier(.22,.61,.36,1), transform 90ms ease;
+  }
+  .btn:hover{background:#fff}
+  .btn:active{transform:scale(.972)}
+  .src{font-family:var(--mono); font-size:12px; color:var(--gray-1); text-decoration:none}
+  .src:hover{color:var(--white)}
+  .legal{max-width:60ch; text-align:center; font-size:12px; color:var(--gray-2)}
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="box-top">
+      <p class="brand">FLASHERS <span class="sep">&middot;</span> <span class="ver">QWavey</span></p>
+      <span class="code">404</span>
+    </div>
+    <div class="body">
+      <h1>No board here.</h1>
+      <p>That page is not part of the flashers site. The boards each live at their own
+        address under <span class="code" style="text-transform:none">/flashers/</span>, linked from the hub.</p>
+      <div class="actions">
+        <a class="btn" href="https://qwavey.github.io/flashers/">Back to the boards</a>
+        <a class="src" href="https://github.com/QWavey/flashers" target="_blank" rel="noopener">Source &#8599;</a>
+      </div>
+    </div>
+  </div>
+  <p class="legal">Everything runs in your browser; nothing is uploaded.</p>
+</body>
+</html>
