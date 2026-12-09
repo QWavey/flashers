@@ -19,7 +19,7 @@
 
   var bench = matchMedia('(min-width: 900px) and (min-height: 600px)');
   var reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.PixelRelief) return;
+  if (!window.PixelRelief) { document.documentElement.classList.remove('js'); return; }  // module missing -> stacked fallback
 
   var devices = Array.prototype.map.call(document.querySelectorAll('.device'), function (li) {
     return {
@@ -95,7 +95,6 @@
     var d = devices[i];
     devices.forEach(function (o, k) { o.el.classList.toggle('is-current', k === i); });
     els.photo.src = d.photo;
-    els.photo.alt = d.fig;
     els.fig.textContent = 'Fig. ' + (i + 1) + ' · ' + d.fig;
     els.desc.textContent = d.desc;
     els.open.setAttribute('href', d.href);
