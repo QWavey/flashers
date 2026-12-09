@@ -1,0 +1,9 @@
+# For the image-build scripts in this folder (not the site itself, which is static).
+#   make_device_photos.py  - cut device photos out of their backgrounds -> assets/devices/*.webp
+#   make_og_image.py       - build the social-share card              -> assets/og.png
+# Install with:  python -m pip install -r tools/requirements.txt
+# Versions below are the ones these scripts were written and run against; newer should work.
+Pillow>=10,<13
+numpy>=1.23,<2
+scipy>=1.10
+opencv-python>=4.8
