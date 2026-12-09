@@ -166,7 +166,19 @@
     });
 
     let cols = 0, rows = 0, count = 0, width = 0, height = 0, dpr = 1;
-    let visible = true, running = false, destroyed = false, introStart = null, loadId = 0, shown = null;
+    let visible = true, running = false, destroyed = false, introStart = null, loadId = 0, shown = null, lost = false;
+
+    // If the browser drops the GL context (GPU reset, memory pressure, a long
+    // spell in a background tab), the canvas would otherwise go blank with no
+    // recovery. Fall back to the plain <img> instead: drop the active class so
+    // the photo under the canvas shows again, and stop the draw loop.
+    canvas.addEventListener('webglcontextlost', function (e) {
+      e.preventDefault();
+      lost = true;
+      running = false;
+      container.classList.remove('pixel-relief-active');
+      container.classList.add('pixel-relief-fallback');
+    }, false);
     let pointer = { x: 0.5, y: 0.5, inside: false };
     let mouse = { x: -1e5, y: -1e5 };
     let hover = 0, rotX = 0, rotY = 0;
@@ -222,7 +234,7 @@
 
     const packed = new Float32Array(16);
     const frame = now => {
-      if (destroyed || !visible) { running = false; return; }
+      if (destroyed || !visible || lost) { running = false; return; }
       const drift = reduced ? 0 : Math.sin(now / 3800) * o.drift;
       rotY += ((pointer.x - 0.5) * o.tiltX + drift - rotY) * 0.06;
       rotX += ((pointer.y - 0.5) * -o.tiltY - rotX) * 0.06;
@@ -248,7 +260,7 @@
       requestAnimationFrame(frame);
     };
     const run = () => {
-      if (running || !count || destroyed || !visible) return;
+      if (running || !count || destroyed || !visible || lost) return;
       running = true;
       requestAnimationFrame(frame);
     };
