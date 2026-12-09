@@ -7,7 +7,8 @@
      - when you point at (or focus, or tab to) a board in the list, puts that
        board on the stage: its photo flies in as pixels, and the heading, blurb,
        open button and source link update,
-     - a click on the stage art opens the current board, same as the list row.
+     - clicking the stage art ripples the relief (it does not navigate); the
+       "Open the ... flasher" button and the list rows are what open a board.
 
    The list rows stay real links, so keyboard and middle-click open the board
    pages whatever this script does. The relief is decorative
