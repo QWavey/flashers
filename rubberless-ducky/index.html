@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/style.css?v=14">
+<link rel="stylesheet" href="./css/style.css?v=15">
 
 <style>
   /* Flash-custom-branch dropdown (added by /bug-hunt round). */
@@ -220,8 +220,9 @@
   <footer class="box-bot">
     <p class="footstat" id="footStat" role="status" aria-live="polite">ready</p>
     <div class="botbtns">
-      <button class="tabbtn" id="btnFiles" aria-expanded="false" aria-controls="filesDrawer">Files</button>
+      <button class="tabbtn" id="btnTerminal" aria-expanded="false" aria-controls="terminal">Terminal</button>
       <button class="tabbtn" id="btnConsole" aria-expanded="false" aria-controls="console">Log</button>
+      <button class="tabbtn" id="btnFiles" aria-expanded="false" aria-controls="filesDrawer">Files</button>
       <a class="tabbtn" href="https://github.com/QWavey/BadUSB-Arsenal/tree/main/boards/rubberless-ducky" target="_blank" rel="noopener">GitHub &#8599;</a>
     </div>
   </footer>
@@ -244,6 +245,16 @@
     <div class="drawer-log" id="consoleOut" role="log" aria-live="polite"></div>
   </div>
 
+  <div class="drawer drawer-term" id="terminal" inert>
+    <div class="drawer-head"><b>Terminal</b>
+      <button class="x" data-close="terminal" aria-label="Close terminal">&times;</button></div>
+    <div class="drawer-log term-out" id="termOut" role="log" aria-live="polite"></div>
+    <form class="term-form" id="termForm" autocomplete="off">
+      <span class="term-p" aria-hidden="true">&gt;</span>
+      <input class="term-in" id="termIn" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="type a command &mdash; try: help" aria-label="Terminal command">
+    </form>
+  </div>
+
 </article>
 
 <p class="legal">
@@ -256,6 +267,7 @@
 
 </div>
 
-<script src="./js/flasher.js?v=3"></script>
+<script src="./js/flasher.js?v=4"></script>
+<script defer src="../js/terminal-dfu.js?v=1"></script>
 </body>
 </html>

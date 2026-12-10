@@ -34,7 +34,7 @@ function log(msg, cls) {
 }
 
 // ---- Drawers --------------------------------------------------------------
-const DRAWERS = { console: 'btnConsole', filesDrawer: 'btnFiles' };
+const DRAWERS = { console: 'btnConsole', filesDrawer: 'btnFiles', terminal: 'btnTerminal' };
 
 let drawerOpener = null;
 
@@ -699,3 +699,17 @@ if ('usb' in navigator) {
 window.addEventListener('beforeunload', ev => {
   if (flashing) { ev.preventDefault(); ev.returnValue = ''; }
 });
+
+
+// Expose the live DFU session to the command terminal (js/terminal-dfu.js).
+// Read-only handles plus the same erase/launch the flash flow uses; the
+// flashing path above is not changed by this.
+window.__duckyDfu = {
+  device: function () { return device; },
+  flashing: function () { return flashing; },
+  status: dfuStatus,
+  clrStatus: dfuClrStatus,
+  erase: chipErase,
+  launch: launchDevice,
+  log: log,
+};
