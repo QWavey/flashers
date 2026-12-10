@@ -735,6 +735,20 @@ body[data-state="error"] .view .readout .ph { color: var(--err); }
 .drawer-log .err { color: var(--err); }
 .drawer-log .ok  { color: var(--ok); }
 
+/* ---- Terminal drawer (shared js/terminal.js) ------------------------------ */
+.drawer-term { grid-template-rows: auto minmax(0, 1fr) auto; }
+.term-out { padding-bottom: var(--s-2); }
+.term-line { white-space: pre-wrap; word-break: break-word; }
+.term-line.err { color: var(--err); }
+.term-line.ok { color: var(--ok); }
+.term-line.term-echo { color: var(--white); }
+.term-line .term-p { color: var(--accent); }
+.term-form { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-5) var(--s-3); border-top: 1px solid var(--line-1); }
+.term-form .term-p { color: var(--accent); font-family: var(--font-mono); font-size: 13px; }
+.term-in { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--white); font-family: var(--font-mono); font-size: 13px; line-height: 1.5; padding: 4px 0; }
+.term-in::placeholder { color: var(--gray-2); }
+.term-in.busy { opacity: 0.55; }
+
 .dl-list {
   list-style: none; margin: 0; padding: 0;
   overflow: auto; overscroll-behavior: contain;

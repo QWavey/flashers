@@ -40,7 +40,7 @@ const espTerminal = {
 };
 
 // ---- Drawers --------------------------------------------------------------
-const DRAWERS = { console: 'btnConsole', filesDrawer: 'btnFiles' };
+const DRAWERS = { console: 'btnConsole', filesDrawer: 'btnFiles', terminal: 'btnTerminal' };
 let drawerOpener = null;
 function openDrawer(id, moveFocus) {
   const wasOpen = Object.keys(DRAWERS).some(d => $(d).classList.contains('is-open'));
@@ -215,6 +215,7 @@ async function loadManifestImages(chip) {
 // ---- Per-chip session (WebSerial + esptool) -------------------------------
 // The two sessions are fully independent — connecting to the P4 does not
 // touch the C6 state and vice versa. writeFlash is single-threaded per chip.
+let lastChip = null;   // last chip the terminal should target
 const sessions = {
   p4: { transport: null, esploader: null, images: null, flashing: false },
   c6: { transport: null, esploader: null, images: null, flashing: false },
@@ -276,6 +277,7 @@ async function connectChip(chip) {
     setStatus(`${chip.toUpperCase()}: connecting`, 'live');
     const chipDetected = await S.esploader.main();
     log(`${chip}/connect: ${chipDetected}`, 'ok');
+    lastChip = chip;
     if (badge) badge.textContent = chipDetected;
 
     // Chip-family guard: refuse to write C6 images into a P4 (or vice-versa).
@@ -461,3 +463,13 @@ if (!('serial' in navigator)) {
 window.addEventListener('beforeunload', ev => {
   if (sessions.p4.flashing || sessions.c6.flashing) { ev.preventDefault(); ev.returnValue = ''; }
 });
+
+
+// Expose the active-session esptool-js loader to the shared terminal
+// (js/terminal.js). Targets whichever chip was connected last. Read-only.
+window.__flasher = {
+  loader: function () { return (lastChip && sessions[lastChip].esploader) || sessions.p4.esploader || sessions.c6.esploader || null; },
+  transport: function () { return (lastChip && sessions[lastChip].transport) || null; },
+  flashing: function () { return !!(sessions.p4.flashing || sessions.c6.flashing); },
+  log: log,
+};

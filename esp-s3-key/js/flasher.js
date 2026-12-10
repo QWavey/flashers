@@ -36,7 +36,7 @@ const espTerminal = {
 };
 
 // ---- Drawers --------------------------------------------------------------
-const DRAWERS = { console: 'btnConsole', filesDrawer: 'btnFiles' };
+const DRAWERS = { console: 'btnConsole', filesDrawer: 'btnFiles', terminal: 'btnTerminal' };
 let drawerOpener = null;
 function openDrawer(id, moveFocus) {
   const wasOpen = Object.keys(DRAWERS).some(d => $(d).classList.contains('is-open'));
@@ -420,3 +420,6 @@ if (!('serial' in navigator)) {
 })();
 
 window.addEventListener('beforeunload', ev => { if (flashing) { ev.preventDefault(); ev.returnValue = ''; } });
+
+// Expose the live esptool-js loader to the shared terminal (js/terminal.js).
+window.__flasher = { loader: () => esploader, transport: () => transport, flashing: () => flashing, log };
